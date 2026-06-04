@@ -54,7 +54,8 @@ GestionBarber/
 
 ---
 
-## 🚀 Instalación y ejecución local
+## 
+Instalación y ejecución local
 
 ### Requisitos previos
 - Python 3.11+
