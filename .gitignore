@@ -1,0 +1,58 @@
+# ============================================================
+# GestionBarber — .gitignore
+# ============================================================
+
+# --- Entornos y secretos ---
+.env
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+*.log
+
+# --- Node / Frontend ---
+node_modules/
+dist/
+build/
+.cache/
+*.tsbuildinfo
+build_output.txt
+
+# --- Android ---
+app_movil/src/local.properties
+app_movil/src/.gradle/
+app_movil/src/build/
+app_movil/src/app/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# --- Base de datos sensible ---
+BASE DE DATOS/scrips utilizados en mi base de datos/create_admin_user.sql
+BASE DE DATOS/scrips utilizados en mi base de datos/gestionbarber_20260421_2031.sql
+
+# --- Documentos privados de entrega ---
+entrega/
+presentacion/
+VIDEO/
+
+# --- IDEs ---
+.idea/
+.vscode/
+*.iml
+*.suo
+*.user
+.DS_Store
+Thumbs.db

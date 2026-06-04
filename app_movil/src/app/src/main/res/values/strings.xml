@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GestionBarber</string>
+    <string name="login_title">Iniciar sesión</string>
+    <string name="hint_email">admin@gestionbarber.com</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="btn_login">ENTRAR</string>
+    <string name="btn_logout">CERRAR SESIÓN</string>
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_reservas">Reservas</string>
+    <string name="nav_perfil">Perfil</string>
+    <string name="empty_reservas">No hay reservas con este filtro</string>
+    <string name="error_conexion">No se puede conectar al servidor</string>
+</resources>

@@ -1,0 +1,125 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Fondo negro profundo -->
+    <path
+        android:fillColor="#0A0A0A"
+        android:pathData="M0,0 L108,0 L108,108 L0,108 Z"/>
+
+    <!-- Gradiente de brillo sutil en el centro -->
+    <path
+        android:fillColor="#121008"
+        android:pathData="M20,20 Q54,0 88,20 Q108,54 88,88 Q54,108 20,88 Q0,54 20,20 Z"/>
+
+    <!-- Marco octogonal dorado exterior -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="1.5"
+        android:pathData="M54,8 L88,22 L100,54 L88,86 L54,100 L20,86 L8,54 L20,22 Z"/>
+
+    <!-- Marco octogonal dorado interior (más fino) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B8960C"
+        android:strokeWidth="0.6"
+        android:pathData="M54,13 L84,25 L95,54 L84,83 L54,95 L24,83 L13,54 L24,25 Z"/>
+
+    <!-- ═══ TIJERAS ELEGANTES ═══ -->
+
+    <!-- Eje/pivot central -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M51.5,47 A3.5,3.5 0 1,1 51.49,47 Z"/>
+
+    <!-- Hoja superior izquierda — cuerpo -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M30,22 C27,20 24,22 23.5,25 C23,28 25,31 28,32 L49,49 L52,46 Z"/>
+    <!-- Hoja superior izq — anilla -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2.5"
+        android:pathData="M26,26 A5,5 0 1,1 25.99,26 Z"/>
+
+    <!-- Hoja superior derecha — cuerpo -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M78,22 C81,20 84,22 84.5,25 C85,28 83,31 80,32 L59,49 L56,46 Z"/>
+    <!-- Hoja superior der — anilla -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2.5"
+        android:pathData="M82,26 A5,5 0 1,1 81.99,26 Z"/>
+
+    <!-- Hoja inferior izquierda — cuerpo -->
+    <path
+        android:fillColor="#C9A227"
+        android:pathData="M30,62 C27,64 24,62 23.5,59 C23,56 25,53 28,52 L49,55 L52,58 Z"/>
+    <!-- Hoja inferior izq — anilla -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C9A227"
+        android:strokeWidth="2.5"
+        android:pathData="M26,58 A5,5 0 1,1 25.99,58 Z"/>
+
+    <!-- Hoja inferior derecha — cuerpo -->
+    <path
+        android:fillColor="#C9A227"
+        android:pathData="M78,62 C81,64 84,62 84.5,59 C85,56 83,53 80,52 L59,55 L56,58 Z"/>
+    <!-- Hoja inferior der — anilla -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C9A227"
+        android:strokeWidth="2.5"
+        android:pathData="M82,58 A5,5 0 1,1 81.99,58 Z"/>
+
+    <!-- ═══ PEINE ELEGANTE (parte inferior) ═══ -->
+
+    <!-- Lomo redondeado del peine -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M30,72 Q54,68 78,72 L78,76 Q54,72 30,76 Z"/>
+
+    <!-- Base del peine -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M30,75 L78,75 L78,78 L30,78 Z"/>
+
+    <!-- Dientes del peine (9 dientes elegantes con punta redondeada) -->
+    <path android:fillColor="#D4AF37" android:pathData="M32,77 L32,88 Q32.5,90 33,88 L33,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M35.5,77 L35.5,88 Q36,90 36.5,88 L36.5,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M39,77 L39,88 Q39.5,90 40,88 L40,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M42.5,77 L42.5,88 Q43,90 43.5,88 L43.5,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M46,77 L46,89 Q46.5,91 47,89 L47,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M49.5,77 L49.5,88 Q50,90 50.5,88 L50.5,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M53,77 L53,88 Q53.5,90 54,88 L54,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M56.5,77 L56.5,88 Q57,90 57.5,88 L57.5,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M60,77 L60,88 Q60.5,90 61,88 L61,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M63.5,77 L63.5,88 Q64,90 64.5,88 L64.5,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M67,77 L67,88 Q67.5,90 68,88 L68,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M70.5,77 L70.5,88 Q71,90 71.5,88 L71.5,77 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M74,77 L74,88 Q74.5,90 75,88 L75,77 Z"/>
+
+    <!-- Detalles de brillo en tijeras -->
+    <path
+        android:fillColor="#F0D060"
+        android:strokeWidth="0"
+        android:pathData="M49,49 L51,47 L52,48 L50,50 Z"/>
+
+    <!-- Puntos decorativos en esquinas del marco -->
+    <path android:fillColor="#D4AF37" android:pathData="M54,9 A1.5,1.5 0 1,1 53.99,9 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M88,22 A1.5,1.5 0 1,1 87.99,22 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M100,54 A1.5,1.5 0 1,1 99.99,54 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M88,86 A1.5,1.5 0 1,1 87.99,86 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M54,100 A1.5,1.5 0 1,1 53.99,100 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M20,86 A1.5,1.5 0 1,1 19.99,86 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M8,54 A1.5,1.5 0 1,1 7.99,54 Z"/>
+    <path android:fillColor="#D4AF37" android:pathData="M20,22 A1.5,1.5 0 1,1 19.99,22 Z"/>
+
+</vector>

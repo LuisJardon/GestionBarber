@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_primary">
+
+    <!-- TOP BAR -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:background="@color/bg_darker"
+        android:paddingHorizontal="16dp"
+        android:gravity="center_vertical">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="GestionBarber"
+            android:textColor="@color/gold"
+            android:textSize="20sp"
+            android:fontFamily="serif"/>
+        <TextView
+            android:id="@+id/tvUserName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_muted"
+            android:textSize="11sp"/>
+    </LinearLayout>
+
+    <!-- CONTENIDO -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- == TAB INICIO == -->
+                <LinearLayout
+                    android:id="@+id/tabInicio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RESUMEN DEL DÍA"
+                        android:textColor="@color/text_muted"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.12"
+                        android:layout_marginBottom="12dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="6dp">
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp" android:layout_height="80dp"
+                            android:layout_weight="1" android:layout_margin="4dp"
+                            app:cardBackgroundColor="@color/bg_secondary"
+                            app:cardCornerRadius="14dp" app:cardElevation="0dp">
+                            <LinearLayout android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="vertical" android:gravity="center">
+                                <TextView android:id="@+id/tvStatTotal"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="0" android:textSize="28sp" android:textColor="@color/gold"
+                                    android:fontFamily="serif"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="TOTAL" android:textSize="9sp"
+                                    android:textColor="@color/text_muted" android:letterSpacing="0.1"/>
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp" android:layout_height="80dp"
+                            android:layout_weight="1" android:layout_margin="4dp"
+                            app:cardBackgroundColor="@color/bg_secondary"
+                            app:cardCornerRadius="14dp" app:cardElevation="0dp">
+                            <LinearLayout android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="vertical" android:gravity="center">
+                                <TextView android:id="@+id/tvStatPendientes"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="0" android:textSize="28sp" android:textColor="#F59E0B"
+                                    android:fontFamily="serif"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="PENDIENTES" android:textSize="9sp"
+                                    android:textColor="@color/text_muted" android:letterSpacing="0.1"/>
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="20dp">
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp" android:layout_height="80dp"
+                            android:layout_weight="1" android:layout_margin="4dp"
+                            app:cardBackgroundColor="@color/bg_secondary"
+                            app:cardCornerRadius="14dp" app:cardElevation="0dp">
+                            <LinearLayout android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="vertical" android:gravity="center">
+                                <TextView android:id="@+id/tvStatConfirmadas"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="0" android:textSize="28sp" android:textColor="#10B981"
+                                    android:fontFamily="serif"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="CONFIRMADAS" android:textSize="9sp"
+                                    android:textColor="@color/text_muted" android:letterSpacing="0.1"/>
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp" android:layout_height="80dp"
+                            android:layout_weight="1" android:layout_margin="4dp"
+                            app:cardBackgroundColor="@color/bg_secondary"
+                            app:cardCornerRadius="14dp" app:cardElevation="0dp">
+                            <LinearLayout android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="vertical" android:gravity="center">
+                                <TextView android:id="@+id/tvStatRealizadas"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="0" android:textSize="28sp" android:textColor="#6366F1"
+                                    android:fontFamily="serif"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="REALIZADAS" android:textSize="9sp"
+                                    android:textColor="@color/text_muted" android:letterSpacing="0.1"/>
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PRÓXIMAS CITAS"
+                        android:textColor="@color/text_muted"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.12"
+                        android:layout_marginBottom="10dp"/>
+
+                    <ProgressBar android:id="@+id/progressInicio"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="center" android:visibility="gone"/>
+
+                    <TextView android:id="@+id/tvEmptyInicio"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="No hay citas próximas"
+                        android:textColor="@color/text_muted" android:textAlignment="center"
+                        android:padding="24dp" android:visibility="gone"/>
+
+                    <!-- Grid calendario 7 columnas (semana) -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvCalendarioGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:layout_marginBottom="8dp"/>
+
+                    <!-- Fecha seleccionada -->
+                    <TextView
+                        android:id="@+id/tvFechaSeleccionada"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/gold"
+                        android:textSize="13sp"
+                        android:layout_marginBottom="6dp"/>
+
+                    <!-- Resumen reservas -->
+                    <TextView
+                        android:id="@+id/tvResumenReservas"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp"
+                        android:layout_marginBottom="10dp"/>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvCalendario"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"/>
+
+                </LinearLayout>
+
+                <!-- == TAB AGENDA TIMELINE == -->
+                <LinearLayout
+                    android:id="@+id/tabReservas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- Navegacion mes -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="16dp"
+                        android:background="@color/bg_darker">
+                        <TextView
+                            android:id="@+id/btnMesAnterior"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:text="‹"
+                            android:textColor="@color/gold"
+                            android:background="@android:color/transparent"
+                            android:textSize="28sp"
+                            android:gravity="center"
+                            android:padding="0dp"
+                            android:clickable="true"
+                            android:focusable="true"/>
+                        <TextView
+                            android:id="@+id/tvMesActual"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold"/>
+                        <TextView
+                            android:id="@+id/btnMesSiguiente"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:text="›"
+                            android:textColor="@color/gold"
+                            android:background="@android:color/transparent"
+                            android:textSize="28sp"
+                            android:gravity="center"
+                            android:padding="0dp"
+                            android:clickable="true"
+                            android:focusable="true"/>
+                    </LinearLayout>
+
+                    <!-- Navegación días -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:scrollbars="none"
+                        android:background="@color/bg_darker"
+                        android:paddingVertical="8dp"
+                        android:paddingHorizontal="12dp">
+                        <LinearLayout
+                            android:id="@+id/llDayNav"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"/>
+                    </HorizontalScrollView>
+
+                    <!-- Cabecera empleados: Todas + Carlos + Sofia -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="72dp"
+                        android:orientation="horizontal"
+                        android:background="@color/bg_darker"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="8dp">
+
+                        <!-- TODAS las reservas -->
+                        <LinearLayout
+                            android:id="@+id/llFiltroTodas"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <TextView
+                                android:id="@+id/ivTodas"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:text="✦"
+                                android:gravity="center"
+                                android:textColor="@color/bg_primary"
+                                android:textSize="16sp"
+                                android:background="@drawable/circle_gold"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Todas"
+                                android:textColor="@color/gold"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="3dp"/>
+                        </LinearLayout>
+
+                        <!-- Separador -->
+                        <View
+                            android:layout_width="0.5dp"
+                            android:layout_height="40dp"
+                            android:background="#2A2A2A"/>
+
+                        <!-- Carlos -->
+                        <LinearLayout
+                            android:id="@+id/llFiltroCarlos"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/ivCarlos"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:src="@drawable/empleado_carlos"
+                                app:civ_border_width="2dp"
+                                app:civ_border_color="@color/gold"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/tvNombreCarlos"
+                                android:text="Carlos"
+                                android:textColor="@color/text_muted"
+                                android:textSize="10sp"
+                                android:layout_marginTop="3dp"/>
+                        </LinearLayout>
+
+                        <!-- Separador -->
+                        <View
+                            android:layout_width="0.5dp"
+                            android:layout_height="40dp"
+                            android:background="#2A2A2A"/>
+
+                        <!-- Sofia -->
+                        <LinearLayout
+                            android:id="@+id/llFiltroSofia"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/ivSofia"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:src="@drawable/empleado_sofia"
+                                app:civ_border_width="2dp"
+                                app:civ_border_color="#818cf8"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/tvNombreSofia"
+                                android:text="Sofia"
+                                android:textColor="@color/text_muted"
+                                android:textSize="10sp"
+                                android:layout_marginTop="3dp"/>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- Chips filtro estado — ENCIMA del timeline -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:clipToPadding="false"
+                        android:background="@color/bg_darker">
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            <Button android:id="@+id/btnFiltroTodos" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="6dp" android:text="Todos" android:textSize="10sp" android:textColor="#121212" android:paddingStart="12dp" android:paddingEnd="12dp" android:background="@drawable/btn_gold_small" android:minWidth="0dp"/>
+                            <Button android:id="@+id/btnFiltroPendiente" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="6dp" android:text="Pendiente" android:textSize="10sp" android:textColor="@color/text_muted" android:paddingStart="12dp" android:paddingEnd="12dp" android:background="@drawable/chip_inactive" android:minWidth="0dp"/>
+                            <Button android:id="@+id/btnFiltroConfirmada" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="6dp" android:text="Confirmada" android:textSize="10sp" android:textColor="@color/text_muted" android:paddingStart="12dp" android:paddingEnd="12dp" android:background="@drawable/chip_inactive" android:minWidth="0dp"/>
+                            <Button android:id="@+id/btnFiltroRealizada" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="6dp" android:text="Realizada" android:textSize="10sp" android:textColor="@color/text_muted" android:paddingStart="12dp" android:paddingEnd="12dp" android:background="@drawable/chip_inactive" android:minWidth="0dp"/>
+                            <Button android:id="@+id/btnFiltroCancelada" android:layout_width="wrap_content" android:layout_height="32dp" android:text="Cancelada" android:textSize="10sp" android:textColor="@color/text_muted" android:paddingStart="12dp" android:paddingEnd="12dp" android:background="@drawable/chip_inactive" android:minWidth="0dp"/>
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <!-- Separador dorado -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:background="@color/gold"
+                        android:alpha="0.3"/>
+
+                    <!-- GRID TIMELINE -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <!-- Columna horas -->
+                            <LinearLayout
+                                android:id="@+id/llHoras"
+                                android:layout_width="40dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingTop="2dp"/>
+
+                            <!-- Columna Carlos -->
+                            <FrameLayout
+                                android:id="@+id/flColumnaCarlos"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:paddingHorizontal="3dp"/>
+
+                            <!-- Columna Sofía -->
+                            <FrameLayout
+                                android:id="@+id/flColumnaSofia"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:paddingHorizontal="3dp"/>
+
+                        </LinearLayout>
+
+                        <!-- Línea hora actual -->
+                        <View
+                            android:id="@+id/viewNowLine"
+                            android:layout_width="match_parent"
+                            android:layout_height="1.5dp"
+                            android:background="@color/gold"
+                            android:visibility="gone"/>
+
+                    </FrameLayout>
+
+                    <ProgressBar android:id="@+id/progressReservas"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="center" android:visibility="gone"/>
+
+                    <TextView android:id="@+id/tvEmptyReservas"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="No hay reservas para este día"
+                        android:textColor="@color/text_muted" android:textAlignment="center"
+                        android:padding="24dp" android:visibility="gone"/>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvReservas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="8dp"
+                        android:paddingTop="8dp"
+                        android:clipToPadding="false"/>
+
+                </LinearLayout>
+
+                <!-- == TAB PERFIL == -->
+                <LinearLayout
+                    android:id="@+id/tabPerfil"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        app:cardBackgroundColor="@color/bg_secondary"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="28dp">
+                            <TextView android:id="@+id/tvPerfilAvatar"
+                                android:layout_width="72dp" android:layout_height="72dp"
+                                android:background="@drawable/circle_gold"
+                                android:textColor="@color/bg_primary" android:textSize="30sp"
+                                android:fontFamily="serif" android:gravity="center"
+                                android:layout_marginBottom="14dp"/>
+                            <TextView android:id="@+id/tvPerfilNombre"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textSize="20sp" android:textColor="@color/text_primary"
+                                android:fontFamily="serif" android:layout_marginBottom="4dp"/>
+                            <TextView android:id="@+id/tvPerfilEmail"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textSize="13sp" android:textColor="@color/text_muted"
+                                android:layout_marginBottom="14dp"/>
+                            <TextView
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="ADMINISTRADOR" android:textSize="10sp"
+                                android:textColor="@color/gold" android:letterSpacing="0.1"
+                                android:background="@drawable/badge_gold"
+                                android:paddingHorizontal="14dp" android:paddingVertical="5dp"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <Button android:id="@+id/btnLogout"
+                        android:layout_width="match_parent" android:layout_height="52dp"
+                        android:text="CERRAR SESIÓN"
+                        android:textColor="#EF4444" android:textSize="13sp"
+                        android:letterSpacing="0.05"
+                        android:background="@drawable/btn_danger_outline"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- BOTTOM NAV -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:orientation="horizontal"
+        android:background="@color/bg_darker"
+        android:elevation="8dp">
+
+        <!-- Inicio: tijeras -->
+        <LinearLayout
+            android:id="@+id/btnNavInicio"
+            style="@style/NavButton">
+            <ImageView
+                android:id="@+id/icNavInicio"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_nav_inicio"
+                android:tint="@color/gold"
+                android:contentDescription="Inicio"/>
+            <TextView
+                android:id="@+id/lblNavInicio"
+                style="@style/NavLabel"
+                android:text="Inicio"
+                android:textColor="@color/gold"/>
+        </LinearLayout>
+
+        <!-- Agenda: maquinilla -->
+        <LinearLayout
+            android:id="@+id/btnNavReservas"
+            style="@style/NavButton">
+            <ImageView
+                android:id="@+id/icNavAgenda"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_nav_agenda"
+                android:tint="@color/text_muted"
+                android:contentDescription="Agenda"/>
+            <TextView
+                android:id="@+id/lblNavAgenda"
+                style="@style/NavLabel"
+                android:text="Agenda"/>
+        </LinearLayout>
+
+        <!-- Perfil: peine -->
+        <LinearLayout
+            android:id="@+id/btnNavPerfil"
+            style="@style/NavButton">
+            <ImageView
+                android:id="@+id/icNavPerfil"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_nav_perfil"
+                android:tint="@color/text_muted"
+                android:contentDescription="Perfil"/>
+            <TextView
+                android:id="@+id/lblNavPerfil"
+                style="@style/NavLabel"
+                android:text="Perfil"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

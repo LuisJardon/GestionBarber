@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Hoja superior -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#888888"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M6,4 C6,4 5,5.5 5.5,7 C6,8.5 7.5,9 9,9.5 L15,12"/>
+
+    <!-- Hoja inferior -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#888888"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M6,20 C6,20 5,18.5 5.5,17 C6,15.5 7.5,15 9,14.5 L15,12"/>
+
+    <!-- Mango superior -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#888888"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M15,12 L20,7"/>
+
+    <!-- Mango inferior -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#888888"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M15,12 L20,17"/>
+
+    <!-- Tornillo central (circulo via path) -->
+    <path
+        android:fillColor="#888888"
+        android:pathData="M15,12 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0"/>
+
+    <!-- Aro superior (circulo via path) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#888888"
+        android:strokeWidth="1.5"
+        android:pathData="M5.5,5.5 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"/>
+
+    <!-- Aro inferior (circulo via path) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#888888"
+        android:strokeWidth="1.5"
+        android:pathData="M5.5,18.5 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"/>
+
+</vector>
